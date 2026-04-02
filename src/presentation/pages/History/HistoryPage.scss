@@ -1,0 +1,125 @@
+@use '../../styles/variables.scss' as *;
+
+.history-page {
+  &__hero {
+    padding: calc(var(--header-height) + 60px) 0 60px;
+    background: var(--color-bg);
+  }
+
+  &__title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  &__subtitle {
+    font-size: 1.05rem;
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  &__desc {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    line-height: 1.5;
+  }
+
+  &__timeline { background: var(--color-bg-secondary); }
+}
+
+.timeline {
+  position: relative;
+  padding: 20px 0;
+
+  &__line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-border);
+    transform: translateX(-50%);
+
+    @media (max-width: $breakpoint-md) { left: 20px; }
+  }
+
+  &__item {
+    position: relative;
+    width: 50%;
+    padding: 0 40px 40px;
+
+    &--left {
+      padding-right: 60px;
+      @media (max-width: $breakpoint-md) { width: 100%; padding-left: 50px; padding-right: 0; }
+    }
+
+    &--right {
+      margin-left: 50%;
+      @media (max-width: $breakpoint-md) { margin-left: 0; width: 100%; padding-left: 50px; }
+    }
+  }
+
+  &__dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 3px solid var(--color-bg-secondary);
+    z-index: 2;
+
+    .timeline__item--left & { right: -7px; @media (max-width: $breakpoint-md) { left: 14px; right: auto; } }
+    .timeline__item--right & { left: -7px; @media (max-width: $breakpoint-md) { left: 14px; } }
+  }
+
+  &__card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    transition: border-color var(--transition-normal);
+
+    &:hover { border-color: var(--color-border-light); }
+  }
+
+  &__year {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--color-primary);
+    margin-bottom: 12px;
+  }
+
+  &__image-wrap {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 12px;
+    img { width: 100%; height: auto; }
+  }
+
+  &__list {
+    li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--color-primary);
+      }
+    }
+  }
+}

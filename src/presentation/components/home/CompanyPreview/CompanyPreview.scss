@@ -1,0 +1,70 @@
+@use '../../../styles/variables.scss' as *;
+
+.company-home {
+  background: var(--color-bg);
+
+  &__title {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__text {
+    p {
+      font-size: 1rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+  }
+
+  &__badge {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  &__badge-inner {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    max-width: 320px;
+  }
+
+  &__badge-text {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  &__badge-sub {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+  }
+
+  &__map {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+
+  &__map-svg {
+    width: 100%;
+    height: auto;
+  }
+}

@@ -1,0 +1,71 @@
+@use '../../styles/variables.scss' as *;
+
+.contacts-page {
+  &__hero {
+    padding: calc(var(--header-height) + 60px) 0 60px;
+    background: var(--color-bg);
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-style: italic; }
+  }
+
+  &__content { background: var(--color-bg-secondary); }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    @media (max-width: $breakpoint-md) { grid-template-columns: 1fr; }
+  }
+
+  &__block {
+    margin-bottom: 20px;
+    a {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 600;
+      &:hover { color: var(--color-primary); }
+    }
+  }
+
+  &__label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  &__transport {
+    margin: 24px 0;
+    h3 { font-size: 0.88rem; margin-bottom: 8px; margin-top: 16px; font-style: normal; }
+  }
+
+  &__station {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  &__address {
+    margin: 24px 0;
+    h3 { font-size: 0.95rem; margin-bottom: 8px; font-style: normal; }
+    p { font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.5; }
+  }
+
+  &__requisites {
+    h3 { font-size: 0.95rem; margin-bottom: 12px; font-style: normal; }
+  }
+
+  &__req-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    div {
+      span { display: block; font-size: 0.78rem; color: var(--color-text-muted); }
+      strong { font-size: 0.95rem; }
+    }
+  }
+}

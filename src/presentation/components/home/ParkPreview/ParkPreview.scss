@@ -1,0 +1,145 @@
+@use '../../../styles/variables.scss' as *;
+
+.park-home {
+  background: var(--color-bg);
+
+  &__title {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    font-style: italic;
+    margin-bottom: 48px;
+    text-align: center;
+
+    span {
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 40px;
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__left {
+    position: relative;
+  }
+
+  &__count {
+    margin-bottom: 16px;
+
+    &-value {
+      display: block;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900;
+      color: var(--color-primary);
+      line-height: 1;
+      font-style: italic;
+    }
+
+    &-label {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+    }
+  }
+
+  &__wagon-image {
+    img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+    }
+  }
+
+  &__wagon-name {
+    font-size: 1.05rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  &__specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__spec-card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+  }
+
+  &__spec-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+    text-transform: lowercase;
+  }
+
+  &__spec-dot {
+    display: none;
+  }
+
+  &__spec-value {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 800;
+    font-style: italic;
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+
+    @media (max-width: $breakpoint-sm) {
+      flex-wrap: wrap;
+    }
+  }
+
+  &__tab {
+    padding: 12px 28px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+
+    &--active {
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-color: var(--color-primary);
+    }
+
+    &:hover:not(&--active) {
+      border-color: var(--color-text-muted);
+      color: var(--color-text-secondary);
+    }
+  }
+}
